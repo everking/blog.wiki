@@ -7,16 +7,17 @@ So, yesterday, I was writing this code for sure it doesn't look optimized.
 
 
 ```
-            if (isUser) {
-                String fileUploadJson = parseFileUpload(cInstParam);
-                if (fileUploadJson!=null) {
-                    jso.put("messageLocale", fileUploadJson);
-                } else if(instItem.getMessage() != null && instItem.getMessage().getMessageKey() != null) {
-                    jso.put("messageLocale",gson.toJson(instItem.getMessage()));
-                }
-            } else if(instItem.getMessage() != null && instItem.getMessage().getMessageKey() != null) {
-                jso.put("messageLocale",gson.toJson(instItem.getMessage()));
-            }
+if (isUser) {
+    String fileUploadJson = parseFileUpload(cInstParam);
+    if (fileUploadJson!=null) {
+        jso.put("messageLocale", fileUploadJson);
+    } else if(instItem.getMessage() != null && instItem.getMessage().getMessageKey() != null) {
+        jso.put("messageLocale",gson.toJson(instItem.getMessage()));
+    }
+} else if(instItem.getMessage() != null && instItem.getMessage().getMessageKey() != null) {
+    jso.put("messageLocale",gson.toJson(instItem.getMessage()));
+}
+
 ```
 
 
