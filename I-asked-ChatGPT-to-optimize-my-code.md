@@ -45,9 +45,9 @@ if (isUser) {
 
 Initially, my eyes betrayed me a bit as I didn't recognize the change. When I asked what changed, it correctly told me that it removed the `else` block on the `if (fileUploadJson... `.
 
+It seems like a very simplistic change... just remove the duplicate code... bit it's not the same.
 
-Which I responded: `Hmmm... if "isUser" is true and fileUploadJson is null, wouldn't that give a different result?`
-
+So, I responded: `Hmmm... if "isUser" is true and fileUploadJson is null, wouldn't that give a different result?`
 
 
 ChatGPT responded: `You’re right! I apologize for the confusion. Here’s the corrected code:`
@@ -119,11 +119,11 @@ So I said `I think we're looping.. What do you think about this?`
 
 ```
 String fileUploadJson = null;
-    if (isUser && (fileUploadJson = parseFileUpload(cInstParam)) != null) {
-        jso.put("messageLocale", fileUploadJson);
-    } else if (instItem.getMessage() != null && instItem.getMessage().getMessageKey() != null) {
-        jso.put("messageLocale", gson.toJson(instItem.getMessage()));
-    }
+if (isUser && (fileUploadJson = parseFileUpload(cInstParam)) != null) {
+    jso.put("messageLocale", fileUploadJson);
+} else if (instItem.getMessage() != null && instItem.getMessage().getMessageKey() != null) {
+    jso.put("messageLocale", gson.toJson(instItem.getMessage()));
+}
 ```
 
 Response: `You’re right! This code is more efficient and only calls parseFileUpload(cInstParam) once:` and provide the same code I proposed.
